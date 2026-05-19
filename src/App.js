@@ -1,25 +1,42 @@
-import logo from './logo.svg';
-import './App.css';
+import { Component } from "react";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+class App extends Component{
+  
+  constructor(props){
+    super(props);
+    this.state = {
+      nome: "Diego",
+      contador: 0
+    }
+    this.aumentar = this.aumentar.bind(this);
+    this.diminuir = this.diminuir.bind(this);
+  }
+
+
+
+  
+  aumentar(){
+    this.setState({ contador: this.state.contador + 1 });
+  }
+
+ diminuir(){
+  if(this.state.contador > 0){
+    this.setState({ contador: this.state.contador - 1 });
+  }
+}
+  
+  render(){
+    return(
+      <div>
+        <h1>Contador</h1>
+        <h3>
+          <button onClick={this.diminuir}>-</button>
+          {this.state.contador}
+          <button onClick={this.aumentar}>+</button>
+        </h3>
+      </div>
+    );
+  }
 }
 
-export default App;
+export default App
